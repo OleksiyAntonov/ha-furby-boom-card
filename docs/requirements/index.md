@@ -34,7 +34,7 @@ action call; the audio engine is the pinned
 | Status | Draft, Implemented (missing checks in brackets), Verified, Open, Rejected, Obsolete |
 
 Every requirement must be **Verified** before a public release
-(`scripts/traceability.py --require-verified`). Requirement IDs are stable;
+(`belaypin trace --require-verified`). Requirement IDs are stable;
 follow [Writing requirements](writing.md).
 
 ```{toctree}

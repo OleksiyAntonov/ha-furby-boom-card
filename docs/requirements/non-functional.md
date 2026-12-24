@@ -31,5 +31,5 @@ SPDX-License-Identifier: MIT
 | NFR-CARD-001 | Container-query grid in the card style | `tests/card/furby-boom-card.test.ts`; browser inspection at 375, 390, 402, 560 and 1570 px |
 | NFR-CARD-002 | `ComAirPlayer.unlock` in the click handler | `tests/card/furby-boom-card.test.ts`; demonstration in the Companion app |
 | NFR-CARD-003 | Flex panel, `:host([fullscreen])` style and view-bound tracking | `tests/card/furby-boom-card.test.ts`; inspection in the Companion app and on the wall display |
-| NFR-CARD-004 | `scripts/build.mjs`, `scripts/versioning.py` | CI build check, `make version-check` |
+| NFR-CARD-004 | `scripts/build.mjs`, `belaypin version` (`pyproject.toml`) | CI build check, `make version-check` |
 | NFR-CARD-005 | Viewport fallback declarations and `@supports not (container-type: inline-size)` grid | `tests/card/furby-boom-card.test.ts`; demonstration on the iPhone 7 |

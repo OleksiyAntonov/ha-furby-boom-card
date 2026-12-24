@@ -89,7 +89,7 @@ export const personalities: Readonly<Record<number, { icon: string; en: Text; de
 const copy = {
   en: {
     tabs: "Furby commands",
-    surprise: "Surprise Me",
+    surprise: "Surprise Me!",
     hint: "Wake Furby and place it near this device. Start at a low speaker volume.",
     playing: (name: string) => `Playing “${name}”…`,
     played: "Tone played. Check Furby for a reaction.",
@@ -110,7 +110,7 @@ const copy = {
   },
   de: {
     tabs: "Furby-Befehle",
-    surprise: "Überrasch mich",
+    surprise: "Überrasch mich!",
     hint: "Wecke Furby und stelle ihn neben dieses Gerät. Beginne mit niedriger Lautstärke.",
     playing: (name: string) => `„${name}“ wird abgespielt…`,
     played: "Ton abgespielt. Achte auf Furbys Reaktion.",
@@ -245,8 +245,9 @@ class FurbyBoomCard extends HTMLElement {
           gap: clamp(8px, 1.5vw, 20px);
           gap: clamp(8px, 1.5cqi, 20px);
         }
-        header { display: flex; align-items: center; min-block-size: 44px; }
-        h2 { margin: 0; font-size: clamp(1.5rem, 5vw, 3rem); font-size: clamp(1.5rem, 5cqi, 3rem); line-height: 1.1; overflow-wrap: break-word; }
+        /* The header and tabs keep their height; only the command panels shrink and scroll. */
+        header { flex: none; display: flex; align-items: center; gap: 12px; min-block-size: 44px; }
+        h2 { flex: 1 1 auto; min-inline-size: 0; margin: 0; font-size: clamp(1.5rem, 5vw, 3rem); font-size: clamp(1.5rem, 5cqi, 3rem); line-height: 1.1; overflow-wrap: break-word; }
         /* Fullscreen pins the card to the dashboard view, like the fixed mobile Back button and
            dock: the title shares the Back button's row and the status stays above the dock. */
         :host([fullscreen]) {
@@ -265,7 +266,12 @@ class FurbyBoomCard extends HTMLElement {
             calc(var(--furby-inset-bottom, 72px) + env(safe-area-inset-bottom, 0px))
             calc(16px + max(0px, env(safe-area-inset-left, 0px) - var(--furby-view-left, 0px)));
         }
-        :host([fullscreen]) header { padding-inline-start: var(--furby-inset-start, 44px); }
+        /* NFR-CARD-003: the end inset keeps Surprise Me out of the top-end corner, where the iOS
+           Companion app can draw its kiosk-settings button. */
+        :host([fullscreen]) header {
+          padding-inline-start: var(--furby-inset-start, 44px);
+          padding-inline-end: var(--furby-inset-end, 44px);
+        }
         button {
           box-sizing: border-box;
           min-block-size: 64px;
@@ -292,17 +298,19 @@ class FurbyBoomCard extends HTMLElement {
         button[aria-disabled="true"] { opacity: .65; cursor: wait; }
         button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
         .icon { line-height: 1; }
-        /* FR-CARD-007: the top row selects the command category; Surprise Me sits at its end. */
-        .bar { display: flex; gap: clamp(8px, 1.5vw, 20px); gap: clamp(8px, 1.5cqi, 20px); }
+        /* FR-CARD-008: Surprise Me sits at the top, beside the title. */
+        .surprise { flex: 0 1 auto; flex-direction: row; gap: 8px; padding-inline: 16px; }
+        .surprise .icon { font-size: clamp(1.5rem, 5vw, 2.5rem); font-size: clamp(1.5rem, 5cqi, 2.5rem); }
+        /* FR-CARD-007: the row below selects the command category. */
+        .bar { flex: none; display: flex; }
         [role="tablist"] {
-          flex: 4 1 0;
+          flex: 1 1 0;
           min-inline-size: 0;
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: clamp(8px, 1.5vw, 20px);
           gap: clamp(8px, 1.5cqi, 20px);
         }
-        .surprise { flex: 1 1 0; }
         [role="tab"] { background: transparent; color: inherit; }
         [role="tab"][aria-selected="true"] { background: var(--furby-button-background, #e9dbff); color: var(--furby-button-color, #241234); }
         .bar .icon { font-size: clamp(1.5rem, 6vw, 3rem); font-size: clamp(1.5rem, 6cqi, 3rem); }
@@ -341,12 +349,6 @@ class FurbyBoomCard extends HTMLElement {
         .result p, .note { margin: 0; }
         .note { font-size: .85em; opacity: .8; }
         .status { min-block-size: 1.5em; margin: 0; }
-        /* Narrow portrait: the four tabs take the full row and Surprise Me gets its own row below. */
-        @container (max-width: 559px) {
-          .bar { flex-wrap: wrap; }
-          [role="tablist"] { flex: 1 1 100%; }
-          .surprise { flex: 1 1 100%; flex-direction: row; }
-        }
         @container (min-width: 560px) {
           .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
           .sub { display: block; }
@@ -362,11 +364,6 @@ class FurbyBoomCard extends HTMLElement {
             .mood h3, .mood .note { grid-column: 1 / -1; }
           }
           @media (min-width: 900px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-          @media (max-width: 559px) {
-            .bar { flex-wrap: wrap; }
-            [role="tablist"] { flex: 1 1 100%; }
-            .surprise { flex: 1 1 100%; flex-direction: row; }
-          }
         }
         /* Low landscape phones: icons beside labels in the top row and five command columns keep
            everything above the dock (NFR-CARD-003). */
@@ -388,7 +385,7 @@ class FurbyBoomCard extends HTMLElement {
     this.heading = required(root.querySelector<HTMLHeadingElement>("h2"));
     this.status = required(root.querySelector<HTMLParagraphElement>(".status"));
     this.tablist = required(root.querySelector<HTMLDivElement>('[role="tablist"]'));
-    const bar = required(root.querySelector<HTMLDivElement>(".bar"));
+    const header = required(root.querySelector<HTMLElement>("header"));
     const panels = required(root.querySelector<HTMLDivElement>(".panels"));
 
     tabs.forEach((tab, index) => {
@@ -419,7 +416,7 @@ class FurbyBoomCard extends HTMLElement {
     this.surpriseLabel = element("span", "label");
     this.surpriseButton.append(icon("🎲"), this.surpriseLabel);
     this.surpriseButton.addEventListener("click", () => { this.surprise(); });
-    bar.append(this.surpriseButton);
+    header.append(this.surpriseButton);
 
     this.question = required(root.querySelector<HTMLHeadingElement>(".mood h3"));
     this.askButton = required(root.querySelector<HTMLButtonElement>(".ask"));

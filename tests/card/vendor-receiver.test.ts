@@ -5,7 +5,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GOERTZEL_PROCESSOR_NAME, goertzelProcessorSource } from "../../src/vendor/playroom/goertzel-processor";
 import { makePacket } from "../../src/vendor/playroom/packet";
-import { ComAirReceiver, PAIRING_WINDOW_MS, type SymbolMsg } from "../../src/vendor/playroom/receiver";
+import { ComAirReceiver, PAIRING_WINDOW_MS, type SymbolMsg, UNMUTE_GRACE_MS } from "../../src/vendor/playroom/receiver";
 import { synthesizeCommand } from "../../src/vendor/playroom/synth";
 
 const loud = (symbol: string | null): SymbolMsg => ({ symbol, magnitude: 1 });
@@ -38,10 +38,21 @@ describe("ComAirReceiver decoding", () => {
     expect(commands).toEqual([905]);
   });
 
-  it("ignores quiet, repeated, muted and corrupt symbols", () => {
+  it("ignores quiet, repeated, muted, echoed and corrupt symbols", () => {
+    vi.useFakeTimers();
     const receiver = new ComAirReceiver(0.5);
     const commands = heard(receiver);
     const [high, low] = makePacket(900);
+    // A half heard before our own transmission never pairs with an answer after it.
+    feed(receiver, high);
+    receiver.setMuted(true);
+    feed(receiver, high);
+    feed(receiver, low);
+    receiver.setMuted(false);
+    feed(receiver, high);
+    vi.advanceTimersByTime(UNMUTE_GRACE_MS);
+    feed(receiver, low);
+    expect(commands).toEqual([]);
     receiver.handleSymbol({ symbol: "1", magnitude: 0.1 });
     for (const digit of high) {
       receiver.handleSymbol(loud("X"));
@@ -49,15 +60,14 @@ describe("ComAirReceiver decoding", () => {
       receiver.handleSymbol(loud(digit));
     }
     receiver.handleSymbol(loud("X"));
-    receiver.setMuted(true);
-    feed(receiver, low);
-    receiver.setMuted(false);
     feed(receiver, `${low.slice(0, 11)}${low[11] === "0" ? "1" : "0"}`);
     expect(commands).toEqual([]);
+    feed(receiver, high);
     feed(receiver, low);
     expect(commands).toEqual([900]);
     for (let i = 0; i < 80; i++) receiver.handleSymbol(loud(i % 2 ? "X" : "1"));
     expect(commands).toEqual([900]);
+    vi.useRealTimers();
   });
 
   it("drops a high packet older than the pairing window", () => {
@@ -114,6 +124,9 @@ class Context {
   static noWorklet = false;
   static failModule = false;
   static moduleGate: Promise<void> = Promise.resolve();
+  static initialState = "running";
+  state = Context.initialState;
+  resume = vi.fn(() => Promise.reject(new Error("resume failed")));
   closed = false;
   modules: string[] = [];
   audioWorklet: { addModule(url: string): Promise<void> } | undefined;
@@ -171,6 +184,7 @@ describe("ComAirReceiver microphone lifecycle", () => {
     Context.instances = [];
     Context.rejectRate = Context.noWorklet = Context.failModule = false;
     Context.moduleGate = Promise.resolve();
+    Context.initialState = "running";
     Node.instances = [];
     Reflect.deleteProperty(navigator, "mediaDevices");
     Reflect.deleteProperty(window, "AudioContext");
@@ -207,6 +221,17 @@ describe("ComAirReceiver microphone lifecycle", () => {
     expect(context.source.disconnect.mock.calls).toHaveLength(1);
     expect(context.closed).toBe(true);
     expect(tracks.every((track) => track.stopped)).toBe(true);
+    receiver.stop();
+  });
+
+  it("resumes a context that iOS created suspended after the permission prompt", async () => {
+    const receiver = new ComAirReceiver();
+    await receiver.start();
+    expect(Context.instances[0]?.resume).not.toHaveBeenCalled();
+    receiver.stop();
+    Context.initialState = "suspended";
+    await receiver.start();
+    expect(Context.instances[1]?.resume).toHaveBeenCalledTimes(1);
     receiver.stop();
   });
 

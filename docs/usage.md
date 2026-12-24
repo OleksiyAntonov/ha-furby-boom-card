@@ -17,16 +17,20 @@ English.
 
 ## Layout
 
-The top row selects a category: Silly Tricks, Feed Furby, Dance Party or
-Furby Mood, plus a Surprise Me button. Below 560 px of card width the
-commands form three columns, from 560 px four (with subtitles) and from 900 px
-five. When they do not fit, the panel scrolls inside the card.
+Surprise Me! sits at the top, beside the title. The row below selects a
+category: Silly Tricks, Feed Furby, Dance Party or Furby Mood. Below 560 px
+of card width the commands form three columns, from 560 px four (with
+subtitles) and from 900 px five. When they do not fit, the panel scrolls
+inside the card.
 
 With `fullscreen: true` the card covers the dashboard view. Its title shares
 the row of a mobile Back button (8 px from the top and 44 px from the start
-edge), and 72 px at the bottom stay free for a navigation dock, plus the device
-safe areas. Change them with the CSS variables `--furby-inset-top`,
-`--furby-inset-start` and `--furby-inset-bottom` (for example with card-mod).
+edge). The same row keeps 44 px free at the end edge, so Surprise Me! stays
+clear of the iOS Companion app's kiosk-settings button in the top-end corner.
+72 px at the bottom stay free for a navigation dock, plus the device safe
+areas. Change them with the CSS variables `--furby-inset-top`,
+`--furby-inset-start`, `--furby-inset-end` and `--furby-inset-bottom` (for
+example with card-mod).
 
 Each button shows a picture before its label, the same emoji Furby's Playroom
 uses, so children who cannot read yet find the commands.
@@ -46,6 +50,36 @@ views:
         fullscreen: true
 ```
 
+## Screenshots
+
+Local Chromium previews at phone viewport sizes with `fullscreen: true` and
+no Back button or dock; the emoji are rendered with Noto Color Emoji. On a
+phone they use the system emoji.
+
+### iPhone 7 (375 x 667)
+
+| Silly Tricks | Feed Furby | Dance Party | Furby Mood |
+| --- | --- | --- | --- |
+| ![Silly Tricks commands on iPhone 7](./_static/furby-iphone7-tricks.png) | ![Feed Furby commands on iPhone 7](./_static/furby-iphone7-feed.png) | ![Dance Party commands on iPhone 7](./_static/furby-iphone7-dance.png) | ![Furby Mood on iPhone 7](./_static/furby-iphone7-mood.png) |
+
+In landscape (667 x 375) the command panel scrolls inside the card:
+
+| Silly Tricks | Feed Furby |
+| --- | --- |
+| ![Silly Tricks in iPhone 7 landscape](./_static/furby-iphone7-tricks-landscape.png) | ![Feed Furby in iPhone 7 landscape](./_static/furby-iphone7-feed-landscape.png) |
+
+### iPhone 16 Pro (402 x 874) portrait
+
+| Silly Tricks | Feed Furby | Dance Party | Furby Mood |
+| --- | --- | --- | --- |
+| ![Silly Tricks commands in three columns](./_static/furby-tricks.png) | ![Feed Furby commands in three columns](./_static/furby-feed.png) | ![Dance Party commands in three columns](./_static/furby-dance.png) | ![Furby Mood with the Ask Furby's Mood button](./_static/furby-mood.png) |
+
+### iPhone 16 Pro (874 x 402) landscape
+
+| Silly Tricks | Feed Furby |
+| --- | --- |
+| ![Silly Tricks in landscape with icons beside the tab labels](./_static/furby-tricks-landscape.png) | ![Feed Furby in landscape with five command columns](./_static/furby-feed-landscape.png) |
+
 ## Playing commands
 
 The commands are those of Furby's Playroom Kids. Surprise Me plays a random
@@ -60,6 +94,9 @@ tones loudly.
 
 On iPhone and iPad, sound starts only from a tap on the card. A failed or
 stuck playback shows an error; tap again to retry.
+On an iPhone in silent mode (Ring/Silent switch or Action button) the card
+plays no sound and Furby does not react, including to the mood question.
+Switch silent mode off and turn the volume up first.
 The card also works in Safari 15 (iOS 15, for example on an iPhone 7); there
 it sizes the buttons from the screen width instead of the card width.
 

@@ -35,7 +35,7 @@ class Context {
   destination = {};
   resume = vi.fn(() => Promise.resolve());
   close = vi.fn(() => Promise.resolve());
-  source = { buffer: null as unknown, onended: null as null | (() => void), connect: vi.fn(), start: vi.fn() };
+  source = { buffer: null as unknown, onended: null as null | (() => void), connect: vi.fn(), start: vi.fn(), stop: vi.fn(), disconnect: vi.fn() };
   constructor(options?: { sampleRate: number }) {
     if (options && Context.rejectRate) throw new Error("sampleRate unsupported");
     Context.instances.push(this);
@@ -69,6 +69,20 @@ describe("ComAirPlayer", () => {
     Context.instances[0]?.source.onended?.();
     await sent;
     expect(playing.mock.calls).toEqual([[true], [false]]);
+    expect(Context.instances[0]?.source.disconnect).toHaveBeenCalled();
+  });
+
+  it("resumes an interrupted iOS context before playing", async () => {
+    Object.assign(window, { AudioContext: Context });
+    const player = new ComAirPlayer();
+    player.unlock();
+    const [context] = Context.instances as [Context];
+    context.state = "interrupted";
+    const sent = player.send(350);
+    await vi.waitFor(() => { expect(context.source.start).toHaveBeenCalled(); });
+    expect(context.resume).toHaveBeenCalledTimes(1);
+    context.source.onended?.();
+    await sent;
   });
 
   it("drops a wedged context after resume or playback timeouts", async () => {
@@ -88,5 +102,7 @@ describe("ComAirPlayer", () => {
     await vi.advanceTimersByTimeAsync(PLAYBACK_TIMEOUT_MS);
     await playback;
     expect(Context.instances).toHaveLength(2);
+    expect(Context.instances[1]?.source.stop).toHaveBeenCalled();
+    expect(Context.instances[1]?.source.disconnect).toHaveBeenCalled();
   });
 });

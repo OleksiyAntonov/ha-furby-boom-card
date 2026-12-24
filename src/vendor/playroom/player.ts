@@ -70,7 +70,7 @@ export class ComAirPlayer {
    */
   unlock(): void {
     const ctx = this.getContext();
-    if (ctx.state === "suspended" && !this.pendingResume) {
+    if (ctx.state !== "running" && !this.pendingResume) {
       this.pendingResume = ctx.resume();
       // playNow reports the rejection via the same timed playback path.
       void this.pendingResume.catch(() => undefined);
@@ -90,7 +90,8 @@ export class ComAirPlayer {
     try {
       const resume = this.pendingResume;
       this.pendingResume = null;
-      if (resume || ctx.state === "suspended") {
+      // WebKit reports "interrupted" after a phone call; it needs resume() like "suspended".
+      if (resume || ctx.state !== "running") {
         await withTimeout(
           resume ?? ctx.resume(),
           RESUME_TIMEOUT_MS,
@@ -117,6 +118,13 @@ export class ComAirPlayer {
           "Playback got stuck - try tapping again",
         );
       } finally {
+        // A stuck source must not keep sounding, and a finished one is released from the graph.
+        try {
+          source.stop();
+        } catch {
+          // Already stopped.
+        }
+        source.disconnect();
         this.setPlaying(false);
       }
     } catch (err) {

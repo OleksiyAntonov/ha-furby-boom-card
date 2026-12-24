@@ -61,9 +61,12 @@ Furby Mood is the only feature that listens (CON-CARD-002). After the tap the
 card unlocks audio in the same task, then starts `ComAirReceiver`, which asks
 for an unprocessed mono microphone stream and loads the Goertzel
 `AudioWorklet` from a Blob URL, because the card is one bundled file. It then
-sends command 813. The shared player mutes the receiver while it plays, so
-the card's own tones are never decoded. The first 900–911 command heard
-settles the question; otherwise it ends after 20 seconds, when the page is
+sends command 813. The receiver resumes its audio context if iOS created it
+suspended after the permission prompt. The shared player mutes the receiver
+while it plays and for 150 ms afterwards, and muting forgets any half-packet
+heard before, so the card's own tones and their echo are never decoded. The
+first 900–911 command heard settles the question; otherwise it ends after
+20 seconds, when the page is
 hidden or when the card is removed. Every path stops the tracks, disconnects
 the graph and closes the receiver's audio context, so the iOS recording
 indicator goes off. A `stop()` during a pending `start()` aborts it and
@@ -95,15 +98,19 @@ fallback, and an `@supports not (container-type: inline-size)` block switches
 to four and five columns from 560 px and 900 px viewports instead of card
 widths (NFR-CARD-005). The command grid has three columns on phones and five
 on low landscape phones; panels scroll inside the card when they do not fit.
-Below 560 px the four tabs fill the top row and Surprise Me gets its own row
-below them. The panel carries the card language in `lang`, so labels are
-hyphenated (`hyphens: auto`) instead of being split at arbitrary letters.
+Surprise Me! sits in the header beside the title, with its icon beside the
+label, so the four tabs always have the row below to themselves. The panel
+carries the card language in `lang`, so labels are hyphenated
+(`hyphens: auto`) instead of being split at arbitrary letters.
 
 ## Upstream code
 
 `src/vendor/playroom/` is copied from Furby's Playroom at the commit named in
 `NOTICE`, with only the local changes listed there. Update it by copying a
 newer upstream commit, then record the commit and the changes in `NOTICE`.
+The player also resumes an `interrupted` WebKit context (after a phone
+call), stops a stuck buffer source on its playback timeout and disconnects
+every finished source; the synthesised waveform is unchanged.
 ESLint does not restyle it; `tsc` checks it without
 `noUncheckedIndexedAccess`, which the upstream code does not satisfy.
 

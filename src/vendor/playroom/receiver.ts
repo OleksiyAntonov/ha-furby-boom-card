@@ -15,6 +15,9 @@ export interface SymbolMsg {
 /** Window for pairing a high half-packet with the following low half. */
 export const PAIRING_WINDOW_MS = 2000;
 
+/** Ignores room echo and output/input latency for this long after our own playback ends. */
+export const UNMUTE_GRACE_MS = 150;
+
 /**
  * Best-effort live decoder for Furby's acoustic responses. This is the
  * inverse of the TX path: it classifies incoming audio into the 5 ComAir
@@ -42,6 +45,7 @@ export class ComAirReceiver {
   magnitudeThreshold: number;
   /** While true, heard tones are never fed into decoding - set during our own outgoing playback so we can't mistake speaker bleed-through for a Furby response. */
   private muted = false;
+  private ignoreUntil = 0;
   private commandHandlers: ((c: ReceivedCommand) => void)[] = [];
 
   constructor(magnitudeThreshold = 0.01) {
@@ -53,11 +57,15 @@ export class ComAirReceiver {
   }
 
   setMuted(muted: boolean): void {
+    if (muted === this.muted) return;
     this.muted = muted;
     if (muted) {
       // Drop whatever's mid-frame so our own TX tail can't get stitched onto real signal once unmuted.
       this.collapsed = [];
       this.lastSymbol = null;
+      this.lastHigh = null;
+    } else {
+      this.ignoreUntil = Date.now() + UNMUTE_GRACE_MS;
     }
   }
 
@@ -96,6 +104,9 @@ export class ComAirReceiver {
         this.ctx = new Ctor();
       }
       const ctx = this.ctx;
+      // A context created after the permission prompt is outside the user's tap, so
+      // iOS may start it suspended and the worklet would never receive audio.
+      if (ctx.state !== "running") void ctx.resume().catch(() => undefined);
 
       if (!(ctx.audioWorklet as AudioWorklet | undefined)) {
         throw new DOMException("This browser has no AudioWorklet support", "NotSupportedError");
@@ -142,7 +153,7 @@ export class ComAirReceiver {
   }
 
   handleSymbol(msg: SymbolMsg): void {
-    if (this.muted) return;
+    if (this.muted || Date.now() < this.ignoreUntil) return;
 
     const symbol = msg.magnitude >= this.magnitudeThreshold ? msg.symbol : null;
     if (symbol === this.lastSymbol) return;

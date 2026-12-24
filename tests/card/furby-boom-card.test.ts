@@ -9,6 +9,8 @@ interface FakeSource {
   onended: (() => void) | null;
   connect: () => void;
   start: () => void;
+  stop: () => void;
+  disconnect: () => void;
 }
 
 const audio = {
@@ -85,6 +87,10 @@ class FakeAudioContext {
         if (audio.fail) throw new Error("No speaker");
         audio.started++;
       },
+      stop: () => {
+        if (audio.fail) throw new DOMException("Not started", "InvalidStateError");
+      },
+      disconnect: () => undefined,
     };
     audio.source = source;
     return source;
@@ -243,7 +249,8 @@ describe("furby-boom-card", () => {
     expect(panel?.getAttribute("lang")).toBe("de");
     expect(tabs.map(text)).toEqual(["Quatsch-Tricks", "Furby füttern", "Tanzparty", "Furby-Laune"]);
     expect(text(commands[8])).toBe("Pizza-Party");
-    expect(text(surprise)).toBe("Überrasch mich");
+    expect(text(surprise)).toBe("Überrasch mich!");
+    expect(surprise.parentElement?.tagName).toBe("HEADER");
     expect(text(ask)).toBe("Furbys Laune fragen");
     expect(tablist.getAttribute("aria-label")).toBe("Furby-Befehle");
     expect(status.textContent).toMatch(/Wecke Furby/);
@@ -309,8 +316,9 @@ describe("furby-boom-card", () => {
     expect(css).toContain("@container (min-width: 900px) { .grid { grid-template-columns: repeat(5");
     expect(css).toMatch(/@media \(orientation: landscape\) and \(max-height: 500px\) \{\s*\.bar button \{ flex-direction: row; \}\s*\.grid \{ grid-template-columns: repeat\(5/);
     expect(css).toContain("min-block-size: 64px");
-    expect(css).toMatch(/@container \(max-width: 559px\) \{\s*\.bar \{ flex-wrap: wrap; \}\s*\[role="tablist"\] \{ flex: 1 1 100%; \}\s*\.surprise \{ flex: 1 1 100%; flex-direction: row; \}/);
-    expect(css).toMatch(/@media \(max-width: 559px\) \{\s*\.bar \{ flex-wrap: wrap; \}/);
+    expect(css).toContain(".surprise { flex: 0 1 auto; flex-direction: row;");
+    expect(css).toContain("header { flex: none;");
+    expect(css).toContain(".bar { flex: none;");
     expect(css).toContain("hyphens: auto;");
     expect(css).not.toContain("overflow-wrap: anywhere");
     expect(css).toContain(".panels { flex: 1 1 auto; min-block-size: 0; overflow-y: auto;");

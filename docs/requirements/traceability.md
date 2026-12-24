@@ -23,10 +23,10 @@ and run `make traceability`. Stakeholder needs (`STK`) are defined in the
 
 | Document | Requirements | Verified | Implemented | Open | Other |
 | --- | --- | --- | --- | --- | --- |
-| [Functional](functional.md) | 9 | 7 | 2 | 0 | 0 |
-| [Non-functional](non-functional.md) | 5 | 1 | 4 | 0 | 0 |
+| [Functional](functional.md) | 9 | 9 | 0 | 0 | 0 |
+| [Non-functional](non-functional.md) | 5 | 5 | 0 | 0 | 0 |
 | [Constraints](constraints.md) | 2 | 2 | 0 | 0 | 0 |
-| **Total** | **16** | **10** | **6** | **0** | **0** |
+| **Total** | **16** | **16** | **0** | **0** | **0** |
 
 ## Stakeholder needs cited
 
@@ -40,18 +40,18 @@ and run `make traceability`. Stakeholder needs (`STK`) are defined in the
 | Requirement | Document | Source | Status | Design element | Verification |
 | --- | --- | --- | --- | --- | --- |
 | FR-CARD-001 | [Functional](functional.md) | STK-001 | Verified | Idempotent registration in `src/furby-boom-card.ts` | `tests/card/furby-boom-card.test.ts` |
-| FR-CARD-002 | [Functional](functional.md) | STK-001, STK-002 | Implemented (D: toy reaction in the Companion app) | `tabs` command table, `FurbyBoomCard.play`, `ComAirPlayer` | `tests/card/furby-boom-card.test.ts`; demonstration on the toy |
+| FR-CARD-002 | [Functional](functional.md) | STK-001, STK-002 | Verified | `tabs` command table, `FurbyBoomCard.play`, `ComAirPlayer` | `tests/card/furby-boom-card.test.ts`; demonstration on the toy |
 | FR-CARD-003 | [Functional](functional.md) | STK-001 | Verified | Status line (`role="status"`) | `tests/card/furby-boom-card.test.ts` |
 | FR-CARD-004 | [Functional](functional.md) | STK-001 | Verified | `copy`, `tabs` and `personalities` label tables | `tests/card/furby-boom-card.test.ts` |
 | FR-CARD-005 | [Functional](functional.md) | STK-001 | Verified | `FurbyBoomCard.setConfig` | `tests/card/furby-boom-card.test.ts` |
 | FR-CARD-006 | [Functional](functional.md) | STK-001 | Verified | `tabs` emoji column, `.icon` and `.sub` spans | `tests/card/furby-boom-card.test.ts` |
 | FR-CARD-007 | [Functional](functional.md) | STK-001 | Verified | `role="tablist"` bar, `FurbyBoomCard.select` and key handler | `tests/card/furby-boom-card.test.ts` |
 | FR-CARD-008 | [Functional](functional.md) | STK-001 | Verified | `FurbyBoomCard.surprise`, `.picked` highlight | `tests/card/furby-boom-card.test.ts` |
-| FR-CARD-009 | [Functional](functional.md) | STK-001, STK-002 | Implemented (D: personality answer of a real Furby Boom) | `FurbyBoomCard.askMood`, `ComAirReceiver`, Goertzel worklet | `tests/card/furby-boom-card.test.ts`, `tests/card/vendor-receiver.test.ts`; demonstration on the toy |
-| NFR-CARD-001 | [Non-functional](non-functional.md) | STK-001 | Implemented (I: browser inspection) | Container-query grid in the card style | `tests/card/furby-boom-card.test.ts`; browser inspection at 375, 390, 560 and 1570 px |
-| NFR-CARD-002 | [Non-functional](non-functional.md) | STK-001 | Implemented (D: audio in the iOS Companion app) | `ComAirPlayer.unlock` in the click handler | `tests/card/furby-boom-card.test.ts`; demonstration in the Companion app |
-| NFR-CARD-003 | [Non-functional](non-functional.md) | STK-001 | Implemented (D: Companion app and wall display) | Flex panel, `:host([fullscreen])` style and view-bound tracking | `tests/card/furby-boom-card.test.ts`; inspection in the Companion app and on the wall display |
+| FR-CARD-009 | [Functional](functional.md) | STK-001, STK-002 | Verified | `FurbyBoomCard.askMood`, `ComAirReceiver`, Goertzel worklet | `tests/card/furby-boom-card.test.ts`, `tests/card/vendor-receiver.test.ts`; demonstration on the toy |
+| NFR-CARD-001 | [Non-functional](non-functional.md) | STK-001 | Verified | Container-query grid in the card style | `tests/card/furby-boom-card.test.ts`; browser inspection at 375, 390, 402, 560 and 1570 px |
+| NFR-CARD-002 | [Non-functional](non-functional.md) | STK-001 | Verified | `ComAirPlayer.unlock` in the click handler | `tests/card/furby-boom-card.test.ts`; demonstration in the Companion app |
+| NFR-CARD-003 | [Non-functional](non-functional.md) | STK-001 | Verified | Flex panel, `:host([fullscreen])` style and view-bound tracking | `tests/card/furby-boom-card.test.ts`; inspection in the Companion app and on the wall display |
 | NFR-CARD-004 | [Non-functional](non-functional.md) | STK-002 | Verified | `scripts/build.mjs`, `scripts/versioning.py` | CI build check, `make version-check` |
-| NFR-CARD-005 | [Non-functional](non-functional.md) | STK-001 | Implemented (D: iPhone 7 Companion app) | Viewport fallback declarations and `@supports not (container-type: inline-size)` grid | `tests/card/furby-boom-card.test.ts`; demonstration on the iPhone 7 |
+| NFR-CARD-005 | [Non-functional](non-functional.md) | STK-001 | Verified | Viewport fallback declarations and `@supports not (container-type: inline-size)` grid | `tests/card/furby-boom-card.test.ts`; demonstration on the iPhone 7 |
 | CON-CARD-001 | [Constraints](constraints.md) | STK-002 | Verified | `src/vendor/playroom/` (pinned commit), bundle banner | `tests/card/vendor-playroom.test.ts`, `tests/card/vendor-receiver.test.ts`; inspection of `NOTICE` and the bundle header |
 | CON-CARD-002 | [Constraints](constraints.md) | STK-001 | Verified | No `hass` action calls; audio context created on the first tap; `askMood` cleanup, `visibilitychange` and `disconnectedCallback` stop the receiver | `tests/card/furby-boom-card.test.ts`; code inspection |

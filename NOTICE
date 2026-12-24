@@ -6,10 +6,17 @@ resume failures through the existing playback timeout and error handling.
 receiver.ts is src/comair/receiver.ts and goertzel-processor.ts embeds
 public/goertzel-processor.js unchanged as a string loaded from a Blob URL;
 the receiver drops its debug/symbol handlers and error-message helper,
-releases a microphone stream from a start() cancelled by stop(), and ignores
-context close errors.
+releases a microphone stream from a start() cancelled by stop(), ignores
+context close errors, resumes a context created suspended, forgets a pending
+high half when muted and ignores tones for 150 ms after its own playback.
+The player resumes any context that is not running (including WebKit's "interrupted"),
+and stops and disconnects each buffer source after playback or its timeout.
 
 Playroom's ComAir implementation credits Hacksby (https://github.com/iafan/Hacksby);
 see src/vendor/playroom/LICENSE.Hacksby.
+
+The screenshots in docs/_static render emoji with Noto Color Emoji
+(https://github.com/googlefonts/noto-emoji, SIL Open Font License 1.1); the
+font itself is not distributed.
 
 Furby is a Hasbro trademark. This is an unofficial project and is not endorsed by Hasbro.

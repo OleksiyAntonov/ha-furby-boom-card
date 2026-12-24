@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT
 | --- | --- |
 | Document | Constraints |
 | Product | `furby-boom-card` Lovelace card |
-| Version | 0.1 (draft) |
+| Version | 0.1.0 |
 | Author | Oleksiy Antonov |
 | ID prefixes | `CON-CARD` |
 | Related | [Requirements overview](index.md), [Design](../design.md) |

@@ -13,30 +13,30 @@ here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-24
+
 ### Added
 
-- All 24 Furby's Playroom Kids commands in Silly Tricks, Feed Furby and
-  Dance Party tabs selected from the top row (FR-CARD-002, FR-CARD-007).
-- Surprise Me plays a random command and highlights it (FR-CARD-008).
+- First release: the `custom:furby-boom-card` Lovelace card plays the 24
+  Furby's Playroom Kids commands through the browser's speaker, in Silly
+  Tricks, Feed Furby and Dance Party tabs selected from the top row, with
+  English and German labels (FR-CARD-002, FR-CARD-007).
+- Surprise Me! at the top beside the title plays a random command and
+  highlights it (FR-CARD-008).
 - Experimental Furby Mood tab: asks Furby's personality and listens with the
-  microphone for up to 20 seconds for the answer, using the Furby's Playroom
-  receiver (FR-CARD-009, CON-CARD-002).
-- Buttons show the Furby's Playroom emoji for their command above the label
-  (FR-CARD-006).
+  microphone, only after the tap and for at most 20 seconds, using the
+  Furby's Playroom receiver (FR-CARD-009, CON-CARD-002).
+- Buttons show the Furby's Playroom emoji for their command above the label;
+  labels are hyphenated in the card language (FR-CARD-006, NFR-CARD-001).
+- Command grid with three columns on phones, four from 560 px and five from
+  900 px of card width, at least 64 px high buttons and panels that scroll
+  inside the card (NFR-CARD-001).
+- `fullscreen: true` fixes the card to the dashboard view, with the title in
+  the row of a mobile Back button and the status above the dock
+  (NFR-CARD-003).
 - Browsers without container queries, such as Safari on iOS 15 (iPhone 7),
-  get viewport-based sizes and columns instead of unstyled ones
-  (NFR-CARD-005).
-
-### Changed
-
-- The microphone is now used, but only after a Furby Mood tap and only until
-  the answer or the timeout (CON-CARD-002).
-- Command grid: three columns on phones, four from 560 px and five from
-  900 px of card width; command icons are capped at 10 % of the viewport
-  height, and panels scroll inside the card (NFR-CARD-001, NFR-CARD-003).
-- Fullscreen: the card is fixed to the dashboard view; the title now sits in
-  the row of the mobile Back button instead of below it, and the status line
-  stays above the dock (NFR-CARD-003).
-- Below 560 px the tabs fill the top row and Surprise Me moves to its own row;
-  labels are hyphenated in the card language instead of split mid-word
-  (NFR-CARD-001).
+  get viewport-based sizes and columns (NFR-CARD-005).
+- Audio robustness for the vendored Furby's Playroom code: the player resumes
+  an interrupted iOS audio context and stops a stuck tone, and the mood
+  receiver resumes a suspended microphone context and ignores the echo of the
+  card's own tone (FR-CARD-002, FR-CARD-009).

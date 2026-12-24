@@ -8,12 +8,29 @@ SPDX-License-Identifier: MIT
 [![CI](https://github.com/OleksiyAntonov/ha-furby-boom-card/actions/workflows/ci.yml/badge.svg)](https://github.com/OleksiyAntonov/ha-furby-boom-card/actions/workflows/ci.yml)
 [![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz/)
 
-Lovelace dashboard card that plays Furby Boom commands (Feed, Talk, Sing,
-Laugh, Burp, Sleep) through the speaker of the phone, tablet or wall display
-showing it. It uses the ComAir audio engine of
+Lovelace dashboard card that plays the 24 Furby's Playroom Kids commands
+(Silly Tricks, Feed Furby, Dance Party and Surprise Me!) through the speaker
+of the phone, tablet or wall display showing it, and can ask Furby for its
+mood. It uses the ComAir audio engine of
 [Furby's Playroom](https://bbbenji.github.io/furbys_playroom/) and needs Home
-Assistant 2026.3.0 or newer, but no integration, microphone, Bluetooth or
-external service.
+Assistant 2026.3.0 or newer, but no integration, Bluetooth or external
+service. Only the experimental Furby Mood listens with the microphone, after
+a tap and for at most 20 seconds.
+
+> [!IMPORTANT]
+> On an iPhone with the Ring/Silent switch (or the Action button) set to
+> silent mode, the card plays no sound, so Furby does not react. Switch silent
+> mode off and turn the volume up before playing commands.
+
+## Screenshots
+
+Local preview at iPhone 16 Pro size; select a thumbnail for the full image.
+iPhone 7 sizes are in the
+[usage manual](https://oleksiyantonov.github.io/ha-furby-boom-card/usage.html#screenshots).
+
+| Silly Tricks | Feed Furby | Furby Mood | Landscape |
+| --- | --- | --- | --- |
+| [<img src="docs/_static/furby-tricks-thumb.png" width="115" alt="Silly Tricks commands">](docs/_static/furby-tricks.png) | [<img src="docs/_static/furby-feed-thumb.png" width="115" alt="Feed Furby commands">](docs/_static/furby-feed.png) | [<img src="docs/_static/furby-mood-thumb.png" width="115" alt="Furby Mood">](docs/_static/furby-mood.png) | [<img src="docs/_static/furby-feed-landscape-thumb.png" width="250" alt="Feed Furby in landscape">](docs/_static/furby-feed-landscape.png) |
 
 ## Documentation
 

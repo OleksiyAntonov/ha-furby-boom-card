@@ -40,6 +40,12 @@ SPDX-FileCopyrightText = ["2026 Benji", "2013 Igor Afanasyev"]
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
+path = "docs/_static/furby-*.png"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Oleksiy Antonov"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
 path = "dist/furby-boom-card.js"
 precedence = "aggregate"
 SPDX-FileCopyrightText = ["2026 Oleksiy Antonov", "2026 Benji", "2013 Igor Afanasyev"]

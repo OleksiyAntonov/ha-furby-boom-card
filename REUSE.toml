@@ -13,7 +13,10 @@ SPDX-FileCopyrightText = "2026 Oleksiy Antonov"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = "src/vendor/playroom/player.ts"
+path = [
+  "src/vendor/playroom/goertzel-processor.ts",
+  "src/vendor/playroom/player.ts",
+]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Benji"
 SPDX-License-Identifier = "MIT"
@@ -23,6 +26,7 @@ path = [
   "src/vendor/playroom/checksums.ts",
   "src/vendor/playroom/frequencies.ts",
   "src/vendor/playroom/packet.ts",
+  "src/vendor/playroom/receiver.ts",
   "src/vendor/playroom/synth.ts",
 ]
 precedence = "aggregate"

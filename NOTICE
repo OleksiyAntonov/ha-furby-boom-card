@@ -3,6 +3,11 @@ https://github.com/bbbenji/furbys_playroom/tree/ec17b47a9c24eafb2c8af96be14100f2
 Copyright (c) 2026 Benji; MIT, see src/vendor/playroom/LICENSE.
 Local changes: TypeScript buffer annotations and routing user-gesture audio
 resume failures through the existing playback timeout and error handling.
+receiver.ts is src/comair/receiver.ts and goertzel-processor.ts embeds
+public/goertzel-processor.js unchanged as a string loaded from a Blob URL;
+the receiver drops its debug/symbol handlers and error-message helper,
+releases a microphone stream from a start() cancelled by stop(), and ignores
+context close errors.
 
 Playroom's ComAir implementation credits Hacksby (https://github.com/iafan/Hacksby);
 see src/vendor/playroom/LICENSE.Hacksby.

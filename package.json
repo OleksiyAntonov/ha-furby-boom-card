@@ -1,0 +1,32 @@
+{
+  "name": "furby-boom-card",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lovelace card that plays Furby Boom ComAir commands from the dashboard device",
+  "license": "MIT",
+  "author": "Oleksiy Antonov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OleksiyAntonov/ha-furby-boom-card.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "eslint . && tsc --noEmit",
+    "test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "happy-dom": "21.0.4",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

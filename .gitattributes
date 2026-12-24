@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Oleksiy Antonov
+# SPDX-License-Identifier: MIT
+* text=auto eol=lf
+*.png binary
+uv.lock linguist-generated=true
+package-lock.json linguist-generated=true
+dist/furby-boom-card.js linguist-generated=true

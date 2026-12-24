@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Oleksiy Antonov
+# SPDX-License-Identifier: MIT
+version = 1
+
+[[annotations]]
+path = [
+  "**/*.json",
+  "uv.lock",
+  "NOTICE",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Oleksiy Antonov"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "src/vendor/playroom/player.ts"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Benji"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "src/vendor/playroom/checksums.ts",
+  "src/vendor/playroom/frequencies.ts",
+  "src/vendor/playroom/packet.ts",
+  "src/vendor/playroom/synth.ts",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = ["2026 Benji", "2013 Igor Afanasyev"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "src/vendor/playroom/LICENSE*"
+precedence = "aggregate"
+SPDX-FileCopyrightText = ["2026 Benji", "2013 Igor Afanasyev"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "dist/furby-boom-card.js"
+precedence = "aggregate"
+SPDX-FileCopyrightText = ["2026 Oleksiy Antonov", "2026 Benji", "2013 Igor Afanasyev"]
+SPDX-License-Identifier = "MIT"

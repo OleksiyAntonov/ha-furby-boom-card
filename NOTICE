@@ -1,0 +1,10 @@
+The audio engine in src/vendor/playroom is from Furby's Playroom:
+https://github.com/bbbenji/furbys_playroom/tree/ec17b47a9c24eafb2c8af96be14100f22af7d62f/src/comair
+Copyright (c) 2026 Benji; MIT, see src/vendor/playroom/LICENSE.
+Local changes: TypeScript buffer annotations and routing user-gesture audio
+resume failures through the existing playback timeout and error handling.
+
+Playroom's ComAir implementation credits Hacksby (https://github.com/iafan/Hacksby);
+see src/vendor/playroom/LICENSE.Hacksby.
+
+Furby is a Hasbro trademark. This is an unofficial project and is not endorsed by Hasbro.

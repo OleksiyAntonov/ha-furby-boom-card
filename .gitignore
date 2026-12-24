@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Oleksiy Antonov
+# SPDX-License-Identifier: MIT
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+docs/_build/
+node_modules/
+coverage/
+dist/*
+!dist/furby-boom-card.js
+build/
+.DS_Store
+
+# Captures and live data (never commit)
+captures/
+*.capture.jsonl

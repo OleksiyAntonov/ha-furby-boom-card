@@ -12,3 +12,31 @@ here. The format follows
 [versioning strategy](docs/versioning.md).
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-24
+
+### Added
+
+- First release: the `custom:furby-boom-card` Lovelace card plays the 24
+  Furby's Playroom Kids commands through the browser's speaker, in Silly
+  Tricks, Feed Furby and Dance Party tabs selected from the top row, with
+  English and German labels (FR-CARD-002, FR-CARD-007).
+- Surprise Me! at the top beside the title plays a random command and
+  highlights it (FR-CARD-008).
+- Experimental Furby Mood tab: asks Furby's personality and listens with the
+  microphone, only after the tap and for at most 20 seconds, using the
+  Furby's Playroom receiver (FR-CARD-009, CON-CARD-002).
+- Buttons show the Furby's Playroom emoji for their command above the label;
+  labels are hyphenated in the card language (FR-CARD-006, NFR-CARD-001).
+- Command grid with three columns on phones, four from 560 px and five from
+  900 px of card width, at least 64 px high buttons and panels that scroll
+  inside the card (NFR-CARD-001).
+- `fullscreen: true` fixes the card to the dashboard view, with the title in
+  the row of a mobile Back button and the status above the dock
+  (NFR-CARD-003).
+- Browsers without container queries, such as Safari on iOS 15 (iPhone 7),
+  get viewport-based sizes and columns (NFR-CARD-005).
+- Audio robustness for the vendored Furby's Playroom code: the player resumes
+  an interrupted iOS audio context and stops a stuck tone, and the mood
+  receiver resumes a suspended microphone context and ignores the echo of the
+  card's own tone (FR-CARD-002, FR-CARD-009).

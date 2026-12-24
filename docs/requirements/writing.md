@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT
 | --- | --- |
 | Document | Requirement quality checklist and sentence templates |
 | Product | `furby-boom-card` Lovelace card |
-| Version | 0.1 (draft) |
+| Version | 0.1.0 |
 | Author | Oleksiy Antonov |
 | Related | [Requirements overview](index.md), [Traceability matrix](traceability.md) |
 

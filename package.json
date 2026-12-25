@@ -1,6 +1,6 @@
 {
   "name": "furby-boom-card",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Lovelace card that plays Furby Boom ComAir commands from the dashboard device",
   "license": "MIT",

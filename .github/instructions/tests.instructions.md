@@ -13,4 +13,3 @@ SPDX-License-Identifier: MIT
   network.
 - Name the verified requirement IDs in the test file header or describe
   block.
-- Tooling tests (pytest) use temporary directories, not the repository files.

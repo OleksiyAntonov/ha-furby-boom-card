@@ -14,12 +14,12 @@ through the speaker of the device showing the dashboard.
 | --- | --- |
 | `src/furby-boom-card.ts` | TypeScript source of the card; bundled to `dist/furby-boom-card.js`. |
 | `src/vendor/playroom/` | Pinned Furby's Playroom ComAir engine (MIT, see `NOTICE`). |
-| `tests/card/`, `tests/scripts/` | Card tests (Vitest, happy-dom) and Python tooling tests (pytest). |
-| `scripts/` | esbuild bundle script and Python tooling: traceability and versioning. |
+| `tests/card/` | Card tests (Vitest, happy-dom). |
+| `scripts/` | esbuild bundle script. Traceability and versioning use `belaypin` (PyPI, pinned in `pyproject.toml`). |
 | `docs/requirements/` | Stakeholder needs and requirements, one document per type (overview in `index.md`). |
 | `docs/design.md` | Architecture and detailed design. |
 | `docs/conf.py`, `docs/index.md` | Sphinx documentation site (MyST Markdown). |
-| `.github/workflows/` | CI, HACS validation, CodeQL, docs and release. |
+| `.github/workflows/` | Callers of the belaypin reusable workflows: CI (including docs), HACS validation, CodeQL and release. |
 
 ## Commands
 
@@ -31,9 +31,9 @@ pass before you finish:
 - `make lint` / `make format` — ESLint, `tsc` and ruff
 - `make markdownlint` and `make spell` — Markdown style and cspell
   (English and German), both with 0 issues
-- `make typecheck` — `tsc --noEmit` and strict mypy
+- `make typecheck` — `tsc --noEmit` and strict mypy (documentation extensions)
 - `make reuse` — SPDX/REUSE compliance
-- `make test` — Vitest and pytest, each with at least 95 % coverage
+- `make test` — Vitest with at least 95 % coverage
 - `make build` — esbuild bundle `dist/furby-boom-card.js`
 - `make docs` — Sphinx site with warnings as errors; `make docs-serve`
   previews it

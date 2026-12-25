@@ -29,12 +29,17 @@ action call; the audio engine is the pinned
 
 | Attribute | Values |
 | --- | --- |
-| Prio | Must, Should, Could |
+| Prio | Critical, High, Medium, Low |
 | Verif. | T (test), I (inspection), D (demonstration on real hardware) |
 | Status | Draft, Implemented (missing checks in brackets), Verified, Open, Rejected, Obsolete |
 
+Priorities express importance, independently of the normative **shall**
+wording: Critical is reserved for the microphone privacy constraint
+(CON-CARD-002), High replaces Must, Medium replaces Should and Low replaces
+Could.
+
 Every requirement must be **Verified** before a public release
-(`scripts/traceability.py --require-verified`). Requirement IDs are stable;
+(`belaypin trace --require-verified`). Requirement IDs are stable;
 follow [Writing requirements](writing.md).
 
 ```{toctree}

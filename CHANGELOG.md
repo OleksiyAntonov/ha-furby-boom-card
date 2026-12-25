@@ -13,6 +13,13 @@ here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-25
+
+### Changed
+
+- The card is built and published through the belaypin 0.2.1 reusable
+  release workflows; the card itself is unchanged.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added

@@ -6,6 +6,7 @@
     "@cspell/dict-de-de/cspell-ext.json"
   ],
   "ignorePaths": [
+    ".git/**",
     ".venv/**",
     "node_modules/**",
     "dist/**",
@@ -59,6 +60,7 @@
     "knusper",
     "labelledby",
     "lateby",
+    "lovelace",
     "mikrofonzugriff",
     "mypy",
     "myst",

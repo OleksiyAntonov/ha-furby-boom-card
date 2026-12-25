@@ -18,8 +18,8 @@ SPDX-License-Identifier: MIT
 
 | ID | Requirement | Rationale | Prio | Verif. | Status | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| CON-CARD-001 | The card shall use the pinned Furby's Playroom ComAir player, encoder and receiver without replacing the waveform or decoding implementation. Distribution shall include the upstream license notices. | The upstream engine works on real toys; MIT requires the notices. | Must | T, I | Verified | STK-002 |
-| CON-CARD-002 | The card shall request microphone access only after an explicit Furby Mood activation and shall release it on the answer, after 20 seconds, when the page is hidden or when the card is removed. It shall only decode ComAir tones in memory and never record, store or transmit audio. It shall not call Home Assistant actions, play on load or send background keep-alives. | Sound and listening must only follow a deliberate tap; minimal privacy-relevant access. | Must | T, I | Verified | STK-001 |
+| CON-CARD-001 | The card shall use the pinned Furby's Playroom ComAir player, encoder and receiver without replacing the waveform or decoding implementation. Distribution shall include the upstream license notices. | The upstream engine works on real toys; MIT requires the notices. | High | T, I | Verified | STK-002 |
+| CON-CARD-002 | The card shall request microphone access only after an explicit Furby Mood activation and shall release it on the answer, after 20 seconds, when the page is hidden or when the card is removed. It shall only decode ComAir tones in memory and never record, store or transmit audio. It shall not call Home Assistant actions, play on load or send background keep-alives. | Sound and listening must only follow a deliberate tap; minimal privacy-relevant access. | Critical | T, I | Verified | STK-001 |
 
 ## Traceability
 

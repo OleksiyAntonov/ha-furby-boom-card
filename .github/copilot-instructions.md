@@ -19,7 +19,7 @@ through the speaker of the device showing the dashboard.
 | `docs/requirements/` | Stakeholder needs and requirements, one document per type (overview in `index.md`). |
 | `docs/design.md` | Architecture and detailed design. |
 | `docs/conf.py`, `docs/index.md` | Sphinx documentation site (MyST Markdown). |
-| `.github/workflows/` | CI, HACS validation, CodeQL, docs and release. |
+| `.github/workflows/` | Callers of the belaypin reusable workflows: CI (including docs), HACS validation, CodeQL and release. |
 
 ## Commands
 

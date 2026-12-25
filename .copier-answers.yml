@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Oleksiy Antonov
+# SPDX-License-Identifier: MIT
+# Changes here will be overwritten by Copier; update with `copier update`.
+_commit: v0.2.1
+_src_path: gh:OleksiyAntonov/belaypin
+author: Oleksiy Antonov
+bundle: furby-boom-card
+description: Lovelace card that plays Furby Boom ComAir commands from the dashboard
+    device
+github_owner: OleksiyAntonov
+kind: lovelace-card
+license: MIT
+project_name: Furby Boom Card
+release_environment: release
+repository: ha-furby-boom-card
+year: '2026'

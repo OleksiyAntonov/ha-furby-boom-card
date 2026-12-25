@@ -15,7 +15,7 @@ through the speaker of the device showing the dashboard.
 | `src/furby-boom-card.ts` | TypeScript source of the card; bundled to `dist/furby-boom-card.js`. |
 | `src/vendor/playroom/` | Pinned Furby's Playroom ComAir engine (MIT, see `NOTICE`). |
 | `tests/card/` | Card tests (Vitest, happy-dom). |
-| `scripts/` | esbuild bundle script. Traceability and versioning use `belaypin` (pinned tag in `pyproject.toml`). |
+| `scripts/` | esbuild bundle script. Traceability and versioning use `belaypin` (PyPI, pinned in `pyproject.toml`). |
 | `docs/requirements/` | Stakeholder needs and requirements, one document per type (overview in `index.md`). |
 | `docs/design.md` | Architecture and detailed design. |
 | `docs/conf.py`, `docs/index.md` | Sphinx documentation site (MyST Markdown). |

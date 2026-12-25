@@ -11,8 +11,8 @@ requires-python = ">=3.14.2"
 dependencies = []
 
 [dependency-groups]
-# Requirements traceability and versioning (installed from a release tag).
-process = ["belaypin"]
+# Requirements traceability and versioning (published on PyPI).
+process = ["belaypin==0.1.1"]
 lint = [
   "mypy==2.5.0",
   "reuse==6.3.0",
@@ -31,9 +31,6 @@ dev = [{ include-group = "process" }, { include-group = "lint" }, { include-grou
 [tool.uv]
 package = false
 default-groups = ["dev"]
-
-[tool.uv.sources]
-belaypin = { git = "https://github.com/OleksiyAntonov/belaypin", tag = "v0.1.0" }
 
 [tool.ruff]
 target-version = "py314"

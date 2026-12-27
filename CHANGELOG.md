@@ -13,6 +13,14 @@ here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-27
+
+### Changed
+
+- Build and release with belaypin 0.4.0; `make audit` checks the Makefile
+  targets and the GitHub repository settings read-only. The card itself is
+  unchanged.
+
 ## [0.1.1] - 2026-12-25
 
 ### Changed

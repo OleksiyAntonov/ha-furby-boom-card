@@ -9,7 +9,7 @@ MARKDOWNLINT ?= npx --yes markdownlint-cli2@0.24.2
 # German dictionary for the card's German labels and docs.
 CSPELL ?= npx --yes -p cspell@10.7.0 -p @cspell/dict-de-de@4.1.5 cspell
 
-.PHONY: help setup ci-deps lint markdownlint spell format typecheck reuse test build traceability traceability-check docs docs-serve check clean \
+.PHONY: help setup ci-deps lint markdownlint spell format typecheck reuse test build traceability traceability-check audit docs docs-serve check clean \
 	version-show version-check version-bump version-major version-minor version-patch
 
 help: ## Show available targets
@@ -57,6 +57,9 @@ traceability: ## Regenerate docs/requirements/traceability.md
 
 traceability-check: ## Fail if the traceability matrix is stale or inconsistent
 	$(UV) run belaypin trace --check
+
+audit: ## Check the GitHub repository settings (read-only, needs gh)
+	$(UV) run belaypin audit
 
 version-show: ## Show the card version
 	$(UV) run belaypin version show

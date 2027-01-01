@@ -13,6 +13,25 @@ here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-02
+
+### Added
+
+- Visual editor: Home Assistant shows a form for the title and fullscreen
+  mode (German or English labels and help), and the card picker shows a
+  live preview and links the usage manual. In the editor preview and in
+  dashboard edit mode a fullscreen card stays framed, so it cannot cover
+  the editor.
+- The README shows a quick start with the card picker, the visual editor
+  and the card YAML.
+
+### Changed
+
+- Build and release with belaypin 0.6.0; the template answer `hacs: true`
+  keeps the HACS validation.
+- An option left empty, as the visual editor does after clearing the title,
+  takes its default instead of raising a configuration error.
+
 ## [0.1.2] - 2026-12-27
 
 ### Changed

@@ -134,6 +134,38 @@ type Copy = (typeof copy)["en"];
 type StatusKey = { [K in keyof Copy]: Copy[K] extends string ? K : never }[keyof Copy];
 type NamedStatusKey = "playing" | "heard";
 
+/** Visual editor label and helper per option; Home Assistant mirrors its language in `<html lang>`. */
+const editor = {
+  en: {
+    title: ["Title", "Card heading. Leave empty for “Furby Boom”."],
+    fullscreen: ["Fullscreen", "Fill the screen height without a frame, leaving room for a Back button and a navigation dock."],
+  },
+  de: {
+    title: ["Titel", "Kartenüberschrift. Leer lassen für „Furby Boom“."],
+    fullscreen: ["Vollbild", "Füllt die Bildschirmhöhe ohne Rahmen und lässt Platz für eine Zurück-Taste und eine Navigationsleiste."],
+  },
+} satisfies Record<Language, Record<string, Text>>;
+
+function editorText(name: string): Text | undefined {
+  const texts: Record<string, Text> = editor[/^de(?:-|$)/i.test(document.documentElement.lang) ? "de" : "en"];
+  return texts[name];
+}
+
+// FR-CARD-005: an option left empty in the visual editor (undefined) falls back to its default.
+function parseConfig(config: unknown): { title: string; fullscreen: boolean } {
+  if (!config || typeof config !== "object" || Array.isArray(config)) {
+    throw new Error("Furby Boom card requires a configuration object.");
+  }
+  const { title = "Furby Boom", fullscreen = false } = config as { title?: unknown; fullscreen?: unknown };
+  if (typeof title !== "string" || !title.trim()) {
+    throw new Error("Furby Boom card title must be a non-empty string.");
+  }
+  if (typeof fullscreen !== "boolean") {
+    throw new Error("Furby Boom card fullscreen must be true or false.");
+  }
+  return { title, fullscreen };
+}
+
 const player = new ComAirPlayer();
 // The receiver ignores our own outgoing tones (speaker bleed-through) while they play.
 let listening: ComAirReceiver | undefined;
@@ -189,6 +221,8 @@ interface CommandControl {
 
 class FurbyBoomCard extends HTMLElement {
   private panelSection: HTMLElement;
+  private fullscreenConfig = false;
+  private previewMode = false;
   private heading: HTMLHeadingElement;
   private status: HTMLParagraphElement;
   private tablist: HTMLDivElement;
@@ -461,21 +495,40 @@ class FurbyBoomCard extends HTMLElement {
     return { title: "Furby Boom" };
   }
 
+  // FR-CARD-010: Home Assistant renders this form as the visual card editor.
+  static getConfigForm() {
+    return {
+      schema: [
+        { name: "title", selector: { text: {} } },
+        { name: "fullscreen", selector: { boolean: {} } },
+      ],
+      computeLabel: (schema: { name: string }) => editorText(schema.name)?.[0],
+      computeHelper: (schema: { name: string }) => editorText(schema.name)?.[1],
+      assertConfig: (config: unknown) => { parseConfig(config); },
+    };
+  }
+
   // FR-CARD-005
   setConfig(config: unknown): void {
-    if (!config || typeof config !== "object" || Array.isArray(config)) {
-      throw new Error("Furby Boom card requires a configuration object.");
-    }
-    const title = "title" in config ? config.title : "Furby Boom";
-    if (typeof title !== "string" || !title.trim()) {
-      throw new Error("Furby Boom card title must be a non-empty string.");
-    }
-    const fullscreen = "fullscreen" in config ? config.fullscreen : false;
-    if (typeof fullscreen !== "boolean") {
-      throw new Error("Furby Boom card fullscreen must be true or false.");
-    }
+    const { title, fullscreen } = parseConfig(config);
     this.heading.textContent = title;
-    this.toggleAttribute("fullscreen", fullscreen);
+    this.fullscreenConfig = fullscreen;
+    this.applyFullscreen();
+  }
+
+  // FR-CARD-010: Home Assistant sets `preview` (and the legacy `editMode`) in the card editor and in
+  // dashboard edit mode; a fullscreen card would cover the editor there, so it stays a framed card.
+  set preview(preview: boolean) {
+    this.previewMode = preview;
+    this.applyFullscreen();
+  }
+
+  set editMode(editMode: boolean) {
+    this.preview = editMode;
+  }
+
+  private applyFullscreen(): void {
+    this.toggleAttribute("fullscreen", this.fullscreenConfig && !this.previewMode);
     this.trackViewBounds();
   }
 
@@ -696,7 +749,7 @@ class FurbyBoomCard extends HTMLElement {
 }
 
 const haWindow = window as Window & {
-  customCards?: { type: string; name: string; description: string }[];
+  customCards?: { type: string; name: string; description: string; preview?: boolean; documentationURL?: string }[];
 };
 // FR-CARD-001: idempotent registration.
 if (!customElements.get(tag)) customElements.define(tag, FurbyBoomCard);
@@ -706,5 +759,7 @@ if (!haWindow.customCards.some((card) => card.type === tag)) {
     type: tag,
     name: "Furby Boom",
     description: "Play Furby's Playroom ComAir commands from the dashboard device's speaker and ask Furby's mood.",
+    preview: true,
+    documentationURL: "https://oleksiyantonov.github.io/ha-furby-boom-card/usage.html",
   });
 }

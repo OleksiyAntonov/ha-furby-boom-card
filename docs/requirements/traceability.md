@@ -23,16 +23,16 @@ and run `make traceability`. Stakeholder needs (`STK`) are defined in the
 
 | Document | Requirements | Verified | Implemented | Open | Other |
 | --- | --- | --- | --- | --- | --- |
-| [Functional](functional.md) | 9 | 9 | 0 | 0 | 0 |
+| [Functional](functional.md) | 10 | 10 | 0 | 0 | 0 |
 | [Non-functional](non-functional.md) | 5 | 5 | 0 | 0 | 0 |
 | [Constraints](constraints.md) | 2 | 2 | 0 | 0 | 0 |
-| **Total** | **16** | **16** | **0** | **0** | **0** |
+| **Total** | **17** | **17** | **0** | **0** | **0** |
 
 ## Stakeholder needs coverage
 
 | Need | Statement | Refined by |
 | --- | --- | --- |
-| STK-001 | Control a Furby Boom from a phone dashboard in the Home Assistant Companion app or from a large wall touchscreen. | FR-CARD-001, FR-CARD-002, FR-CARD-003, FR-CARD-004, FR-CARD-005, FR-CARD-006, FR-CARD-007, FR-CARD-008, FR-CARD-009, NFR-CARD-001, NFR-CARD-002, NFR-CARD-003, NFR-CARD-005, CON-CARD-002 |
+| STK-001 | Control a Furby Boom from a phone dashboard in the Home Assistant Companion app or from a large wall touchscreen. | FR-CARD-001, FR-CARD-002, FR-CARD-003, FR-CARD-004, FR-CARD-005, FR-CARD-006, FR-CARD-007, FR-CARD-008, FR-CARD-009, FR-CARD-010, NFR-CARD-001, NFR-CARD-002, NFR-CARD-003, NFR-CARD-005, CON-CARD-002 |
 | STK-002 | Reuse the working Furby's Playroom implementation and its sounds instead of producing new sound files. | FR-CARD-002, FR-CARD-009, NFR-CARD-004, CON-CARD-001 |
 
 ## Requirements to design and verification
@@ -48,6 +48,7 @@ and run `make traceability`. Stakeholder needs (`STK`) are defined in the
 | FR-CARD-007 | [Functional](functional.md) | STK-001 | Verified | `role="tablist"` bar, `FurbyBoomCard.select` and key handler | `tests/card/furby-boom-card.test.ts` |
 | FR-CARD-008 | [Functional](functional.md) | STK-001 | Verified | `FurbyBoomCard.surprise`, `.picked` highlight | `tests/card/furby-boom-card.test.ts` |
 | FR-CARD-009 | [Functional](functional.md) | STK-001, STK-002 | Verified | `FurbyBoomCard.askMood`, `ComAirReceiver`, Goertzel worklet | `tests/card/furby-boom-card.test.ts`, `tests/card/vendor-receiver.test.ts`; demonstration on the toy |
+| FR-CARD-010 | [Functional](functional.md) | STK-001 | Verified | `FurbyBoomCard.getConfigForm`, `preview` and `editMode` setters, `editor` label table, `customCards` entry | `tests/card/furby-boom-card.test.ts`; demonstration in the Home Assistant card editor |
 | NFR-CARD-001 | [Non-functional](non-functional.md) | STK-001 | Verified | Container-query grid in the card style | `tests/card/furby-boom-card.test.ts`; browser inspection at 375, 390, 402, 560 and 1570 px |
 | NFR-CARD-002 | [Non-functional](non-functional.md) | STK-001 | Verified | `ComAirPlayer.unlock` in the click handler | `tests/card/furby-boom-card.test.ts`; demonstration in the Companion app |
 | NFR-CARD-003 | [Non-functional](non-functional.md) | STK-001 | Verified | Flex panel, `:host([fullscreen])` style and view-bound tracking | `tests/card/furby-boom-card.test.ts`; inspection in the Companion app and on the wall display |

@@ -221,6 +221,8 @@ interface CommandControl {
 
 class FurbyBoomCard extends HTMLElement {
   private panelSection: HTMLElement;
+  private fullscreenConfig = false;
+  private previewMode = false;
   private heading: HTMLHeadingElement;
   private status: HTMLParagraphElement;
   private tablist: HTMLDivElement;
@@ -510,7 +512,23 @@ class FurbyBoomCard extends HTMLElement {
   setConfig(config: unknown): void {
     const { title, fullscreen } = parseConfig(config);
     this.heading.textContent = title;
-    this.toggleAttribute("fullscreen", fullscreen);
+    this.fullscreenConfig = fullscreen;
+    this.applyFullscreen();
+  }
+
+  // FR-CARD-010: Home Assistant sets `preview` (and the legacy `editMode`) in the card editor and in
+  // dashboard edit mode; a fullscreen card would cover the editor there, so it stays a framed card.
+  set preview(preview: boolean) {
+    this.previewMode = preview;
+    this.applyFullscreen();
+  }
+
+  set editMode(editMode: boolean) {
+    this.preview = editMode;
+  }
+
+  private applyFullscreen(): void {
+    this.toggleAttribute("fullscreen", this.fullscreenConfig && !this.previewMode);
     this.trackViewBounds();
   }
 

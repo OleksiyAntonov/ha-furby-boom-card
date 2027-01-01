@@ -8,7 +8,8 @@ SPDX-License-Identifier: MIT
 Add the card from the card picker (**Furby Boom**, with a live preview) or
 with `type: custom:furby-boom-card`. The visual editor sets the title and
 fullscreen mode; it keeps other options, such as card-mod styles. An empty
-title shows `Furby Boom`.
+title shows `Furby Boom`. In the editor preview and in dashboard edit mode a
+fullscreen card stays a framed card; it fills the screen again after saving.
 
 | Option | Type | Default | Meaning |
 | --- | --- | --- | --- |

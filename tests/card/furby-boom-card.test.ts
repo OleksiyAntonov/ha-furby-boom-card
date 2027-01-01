@@ -99,6 +99,8 @@ class FakeAudioContext {
 
 type Card = HTMLElement & {
   setConfig(config: unknown): void;
+  preview: boolean;
+  editMode: boolean;
   hass: { language?: string; locale?: { language?: string } };
   getCardSize(): number;
 };
@@ -195,6 +197,19 @@ describe("furby-boom-card", () => {
     expect(form.computeLabel({ name: "type" })).toBeUndefined();
     expect(() => { form.assertConfig({ type: "custom:furby-boom-card", title: "Playroom", card_mod: {} }); }).not.toThrow();
     expect(() => { form.assertConfig({ fullscreen: "yes" }); }).toThrow(/true or false/);
+  });
+
+  it("keeps a fullscreen card framed while Home Assistant previews it", () => {
+    const card = mount();
+    card.setConfig({ fullscreen: true });
+    card.preview = true;
+    expect(card.hasAttribute("fullscreen")).toBe(false);
+    card.setConfig({ title: "Playroom", fullscreen: true });
+    expect(card.hasAttribute("fullscreen")).toBe(false);
+    card.preview = false;
+    expect(card.hasAttribute("fullscreen")).toBe(true);
+    card.editMode = true;
+    expect(card.hasAttribute("fullscreen")).toBe(false);
   });
 
   it("validates configuration and toggles fullscreen", () => {

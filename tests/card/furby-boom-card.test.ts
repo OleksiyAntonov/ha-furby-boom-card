@@ -102,8 +102,14 @@ type Card = HTMLElement & {
   hass: { language?: string; locale?: { language?: string } };
   getCardSize(): number;
 };
-type CardClass = CustomElementConstructor & { getStubConfig(): unknown };
-type HaWindow = Window & { customCards?: { type: string }[] };
+interface ConfigForm {
+  schema: { name: string; selector: Record<string, unknown> }[];
+  computeLabel(schema: { name: string }): string | undefined;
+  computeHelper(schema: { name: string }): string | undefined;
+  assertConfig(config: unknown): void;
+}
+type CardClass = CustomElementConstructor & { getStubConfig(): unknown; getConfigForm(): ConfigForm };
+type HaWindow = Window & { customCards?: { type: string; preview?: boolean; documentationURL?: string }[] };
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -172,6 +178,25 @@ describe("furby-boom-card", () => {
     expect(mount().getCardSize()).toBe(8);
   });
 
+  it("offers a localized visual editor form", () => {
+    const entry = (window as HaWindow).customCards?.find(({ type }) => type === "furby-boom-card");
+    expect(entry?.preview).toBe(true);
+    expect(entry?.documentationURL).toContain("/ha-furby-boom-card/usage.html");
+    const form = (customElements.get("furby-boom-card") as CardClass).getConfigForm();
+    expect(form.schema).toEqual([
+      { name: "title", selector: { text: {} } },
+      { name: "fullscreen", selector: { boolean: {} } },
+    ]);
+    document.documentElement.lang = "de-DE";
+    expect(form.computeLabel({ name: "fullscreen" })).toBe("Vollbild");
+    expect(form.computeHelper({ name: "title" })).toMatch(/Leer lassen/);
+    document.documentElement.lang = "en";
+    expect(form.computeLabel({ name: "title" })).toBe("Title");
+    expect(form.computeLabel({ name: "type" })).toBeUndefined();
+    expect(() => { form.assertConfig({ type: "custom:furby-boom-card", title: "Playroom", card_mod: {} }); }).not.toThrow();
+    expect(() => { form.assertConfig({ fullscreen: "yes" }); }).toThrow(/true or false/);
+  });
+
   it("validates configuration and toggles fullscreen", () => {
     const card = mount();
     for (const config of [null, [], "card"]) {
@@ -182,6 +207,10 @@ describe("furby-boom-card", () => {
     expect(() => { card.setConfig({ fullscreen: "yes" }); }).toThrow(/true or false/);
     card.setConfig({});
     expect(parts(card).heading.textContent).toBe("Furby Boom");
+    card.setConfig({ title: "Playroom", fullscreen: true });
+    card.setConfig({ title: undefined, fullscreen: undefined });
+    expect(parts(card).heading.textContent).toBe("Furby Boom");
+    expect(card.hasAttribute("fullscreen")).toBe(false);
     card.setConfig({ type: "custom:furby-boom-card", title: "Playroom", fullscreen: true, card_mod: {} });
     expect(parts(card).heading.textContent).toBe("Playroom");
     expect(card.hasAttribute("fullscreen")).toBe(true);

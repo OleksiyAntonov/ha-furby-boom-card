@@ -22,6 +22,21 @@ a tap and for at most 20 seconds.
 > silent mode, the card plays no sound, so Furby does not react. Switch silent
 > mode off and turn the volume up before playing commands.
 
+## Quick start
+
+After installing the card, pick **Furby Boom** in the dashboard card picker
+and set the title and fullscreen mode in the visual editor, or add it in
+YAML:
+
+```yaml
+type: custom:furby-boom-card
+title: Furby Boom
+fullscreen: false
+```
+
+All options are in the
+[usage manual](https://oleksiyantonov.github.io/ha-furby-boom-card/usage.html).
+
 ## Screenshots
 
 Local preview at iPhone 16 Pro size; select a thumbnail for the full image.
